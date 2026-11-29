@@ -1,27 +1,16 @@
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
-        n=len(s1)
-        m=len(s2)
-        if m<n:
+        n1 = len(s1)
+        n2 = len(s2)
+        
+ 
+        if n1 > n2:
             return False
-        target = Counter(s1)
-        window = Counter(s2[:n])
-
-        if window == target:
-            return True
-
-        for i in range(n, m):
-           
-            window[s2[i]] += 1 # Add new character
-
-           
-            left = s2[i - n] # Remove leftmost character
-            window[left] -= 1
-
-            if window[left] == 0:
-                del window[left]
-
-            if window == target:
+        j=0
+        s3=""
+        for i in range(n2- n1 + 1):
+            s3 = s2[i:i+n1]
+            if sorted(s1) == sorted(s3):
                 return True
-
+                
         return False
