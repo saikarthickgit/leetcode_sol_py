@@ -1,12 +1,15 @@
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
-        mini=prices[0]
-        temp=0
-        for i in range(1,len(prices)):
-            if prices[i]>mini:
-                temp=max(prices[i]-mini,temp)
-            else:
-                mini=prices[i]
+        start=prices[0]
+        maxi=0
+        
+        n=len(prices)
+        for i in range(1,n):
+            if prices[i]-start>maxi:
+                maxi=prices[i]-start
+            elif start>prices[i]:
+                start=prices[i]
+        return maxi
             
-        return temp
+
         
