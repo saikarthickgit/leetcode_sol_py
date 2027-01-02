@@ -1,12 +1,17 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        mp = {}
-        l = 0
-        res = 0
+        temp=[]
+        maxi=0
+        l=0
+        r=0
+        for i in range(0,len(s)):
+            if s[i] in temp:
+                idx=temp.index(s[i])
+                temp=temp[idx+1:]
+            temp.append(s[i])
+            maxi = max(maxi, len(temp))
+          
+        return maxi
 
-        for r in range(len(s)):
-            if s[r] in mp:
-                l = max(mp[s[r]] + 1, l)
-            mp[s[r]] = r
-            res = max(res, r - l + 1)
-        return res
+
+        
